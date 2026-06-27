@@ -1,0 +1,24 @@
+<h2>Tic Tac Toe</h2>
+
+<div class="status">
+    @if (!winner) {
+        <p>
+           Current player: <strong>{{ currentPlayer}}</strong> 
+        </p>
+    } @else if (winner == 'draw') {
+        <p>Its a Draw</p>
+    } @else {
+        <p>
+            Winner: <strong>{{winner}}</strong>
+        </p>
+    }
+</div>
+
+
+<div class="board">
+    @for (cell of board; let i = $index; track i) {
+        <button class="cell" (click)="makeMove(i)">{{cell}}</button>
+    }
+</div>
+
+<button class="reset" (click)="resetGame()">Restart</button>
